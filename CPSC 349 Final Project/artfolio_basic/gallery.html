@@ -3,19 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artfolio, a portfolio of drawing, painting, and digital artwork.">
   <title>Artfolio - Gallery</title>
   <link rel="stylesheet" href="style.css">
+  <script src="works.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header><h1>Artfolio</h1><nav><a href="index.html">Home</a> | <a href="gallery.html">Gallery</a> | <a href="artwork.html">Artwork Details</a></nav></header>
-  <main>
-    <h2>Gallery</h2>
-    <p>Browse three sample pieces of artwork.</p>
-    <div class="gallery">
-      <div class="item"><div class="sample-art" src="assets/still-life.webp" alt="Graphite drawing of a vase and draped linen"><p><strong>Still Life with Linen</strong><br>Graphite on paper, 2026</p><a href="artwork.html#still-life">Details</a></div>
-      <div class="item"><div class="sample-art" src="assets/pacific-edge.webp" alt="Green coastal headlands above the ocean"><p><strong>Pacific Edge</strong><br>Gouache, 2026</p><a href="artwork.html#pacific-edge">Details</a></div>
-      <div class="item"><div class="sample-art" src="assets/in-good-shape.webp" alt="Coral and terracotta shapes against a checkerboard"><p><strong>In Good Shape</strong><br>Digital illustration, 2026</p><a href="artwork.html#in-good-shape">Details</a></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class ="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Artfolio<span>.</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="gallery.html">Gallery</a></nav>
     </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="listing" aria-labelledby="gallery-title">
+      <h1 id="gallery-title">Gallery<span>.</span></h1>
+      <div class="filter-bar">
+        <div class="filters" role="group" aria-label="Filter artwork by category"></div>
+        <p id="gallery-status" role="status"></p>
+      </div>
+      <div class="grid" data-gallery></div>
+      <noscript><p>Enable JavaScript to browse and filter the gallery.</p></noscript>
+    </section>
+    <template id="card-template">
+      <a class="card">
+        <img alt="">
+        <div class="card-copy"><h3></h3><p class="medium"></p></div>
+      </a>
+    </template>
   </main>
+  <footer class="site-footer">
+    <div class="wrap bar"><a class="wordmark" href="index.html">Artfolio<span>.</span></a><small>Sample artwork portfolio</small></div>
+  </footer>
 </body>
 </html>

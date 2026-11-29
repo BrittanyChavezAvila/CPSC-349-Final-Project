@@ -1,21 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artfolio - Home</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Artfolio, a portfolio of drawing, painting, and digital artwork.">
+    <title>Home | Artfolio</title>
+    <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
-  <header><h1>Artfolio</h1><nav><a href="index.html">Home</a> | <a href="gallery.html">Gallery</a> | <a href="artwork.html">Artwork Details</a></nav></header>
-  <main>
-    <h2>My Art Portfolio</h2>
-    <p>A sample portfolio of drawings, paintings, and digital art.</p>
-    <h3>Featured Artwork</h3>
-    <img class="sample-art" src="assets/still-life.webp" alt = "Graphite drawing of a vase and draped linen">
-    <p>Still Life with Linen</p>
-    <a href="artwork.html">View details</a>
-    <p><a href="gallery.html">View all artwork</a></p>
-  </main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class ="site-header">
+        <div class="wrap bar">
+            <a class="wordmark" href="index.html">Artfolio<span>.</span></a>
+            <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="gallery.html">Gallery</a></nav>
+        </div>
+    </header>
+    <main class="wrap" id="main">
+        <section class = "hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Drawning / Painting / Digital </p>
+                <h1>My art <br><em>portfolio</em></h1>
+                <p class="intro">A collection of drawings, paintings, and digital art.</p>
+                <a class="button" href="gallery.html">Explore the gallery <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="feature">
+                <a class="feature-image" href="artwork.html?id=still-life" aria-label="View Still Life with Linen">
+                    <img src="assets/still-life.webp" alt="Graphite drawing of a ceramic vase, dried stems, and draped fabric">
+                </a>
+                <figcaption><a href="artwork.html?id=still-life">Still Life with Linen <span aria-hidden="true">↗</span></a><span>Graphite on paper</span></figcaption>
+            </figure>
+        </section>
+        <section class="selected" aria-labelledby="selected-title">
+            <div class="section-heading">
+                <h2 id="selected-title">From the gallery</h2>
+                <a class="text-link" href="gallery.html">View all artwork <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="grid home-grid">
+                <a class="card" href="artwork.html?id=pacific-edge">
+                    <img src="assets/pacific-edge.webp" alt="Green coastal headlands above a jade ocean" loading="lazy">
+                    <div class="card-copy"><h3>Pacific Edge</h3><p class="medium">Gouache</p></div>
+                </a>
+                <a class="card" href="artwork.html?id=in-good-shape">
+                    <img src="assets/in-good-shape.webp" alt="Coral circle and terracotta shapes against a cream and maroon checkerboard" loading="lazy">
+                    <div class="card-copy"><h3>In Good Shape</h3><p class="medium">Digital illustration</p></div>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap bar"><a class="wordmark" href="index.html">Artfolio<span>.</span></a><small>Sample artwork portfolio</small></div>
+    </footer>
 </body>
 </html>
