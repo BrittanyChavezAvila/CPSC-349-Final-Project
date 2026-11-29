@@ -1,4 +1,3 @@
-/* Basic layout for the first project submission */
 body { font-family: Arial, sans-serif; margin: 20px; }
 header { border-bottom: 1px solid gray; padding-bottom: 10px; }
 nav a { margin-right: 8px; }
@@ -14,3 +13,5 @@ body { margin: 0 auto; max-width: 1050px; padding: 20px; line-height: 1.5; }
 .placeholder { width: 100%; }
 .placeholder.large { width: min(100%, 300px); }
 a:focus-visible { outline: 2px solid #345b85; outline-offset: 3px; }
+
+.sample-art { display: block; width: 100%; max-width: 300px; height: auto; }
