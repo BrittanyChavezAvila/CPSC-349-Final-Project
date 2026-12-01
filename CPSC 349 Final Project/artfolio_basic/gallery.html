@@ -10,7 +10,6 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
   <header class ="site-header">
     <div class="wrap bar">
       <a class="wordmark" href="index.html">Artfolio<span>.</span></a>
@@ -28,14 +27,20 @@
       <noscript><p>Enable JavaScript to browse and filter the gallery.</p></noscript>
     </section>
     <template id="card-template">
-      <a class="card">
-        <img alt="">
-        <div class="card-copy"><h3></h3><p class="medium"></p></div>
-      </a>
-    </template>
+  <article class="artwork-tile">
+    <a class="card">
+      <img alt="">
+      <div class="card-copy">
+        <h3></h3>
+        <p class="medium"></p>
+      </div>
+    </a>
+    <button class="favorite-button" type="button" aria-pressed="false">♡</button>
+  </article>
+</template>
   </main>
   <footer class="site-footer">
-    <div class="wrap bar"><a class="wordmark" href="index.html">Artfolio<span>.</span></a><small>Sample artwork portfolio</small></div>
+    <div class="wrap bar"><a class="wordmark" href="index.html">Artfolio<span>.</span></a></div>
   </footer>
 </body>
 </html>

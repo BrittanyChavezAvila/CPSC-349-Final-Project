@@ -1,39 +1,96 @@
-function artworkCard(work) {
-    const card = document.querySelector("#card-template").content.cloneNode(true);
-    const link = card.querySelector("a");
-    link.href = "artwork.html?id=" + encodeURIComponent(work.id);
-    const image = card.querySelector("img");
-    image.src = work.image;
-    image.alt = work.alt;
-    card.querySelector("h3").textContent = work.title;
-    card.querySelector(".medium").textContent = work.medium;
-    return card;    
-}
-
 const grid = document.querySelector("[data-gallery]");
+
 if (grid) {
     const filters = document.querySelector(".filters");
     const status = document.querySelector("#gallery-status");
+    const template = document.querySelector("#card-template");
+    const storageKey = "artfolio-favorites";
+    let favorites = new Set();
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved)) {
+            favorites = new Set(saved);
+        }
+    } catch {
+        // Favorites still work during this visit if storage is unavailable.
+    }
+
+    function updateHeart(button, id) {
+        const isSaved = favorites.has(id);
+        button.textContent = isSaved ? "♥" : "♡";
+        button.setAttribute("aria-pressed", String(isSaved));
+    }
+
+    function artworkCard(work, category) {
+        const card = template.content.cloneNode(true);
+        const link = card.querySelector("a");
+        link.href = "artwork.html?id=" + encodeURIComponent(work.id);
+
+        const image = card.querySelector("img");
+        image.src = work.image;
+        image.alt = work.alt;
+        card.querySelector("h3").textContent = work.title;
+        card.querySelector(".medium").textContent = work.medium;
+
+        const heart = card.querySelector(".favorite-button");
+        heart.setAttribute("aria-label", "Favorite " + work.title);
+        updateHeart(heart, work.id);
+
+        heart.addEventListener("click", () => {
+            if (favorites.has(work.id)) {
+                favorites.delete(work.id);
+            } else {
+                favorites.add(work.id);
+            }
+
+            try {
+                localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+            } catch {
+                // Keep the change for this visit if storage is unavailable.
+            }
+
+            if (category === "Saved") {
+                showCategory("Saved");
+                filters.querySelector('[aria-pressed="true"]').focus();
+            } else {
+                updateHeart(heart, work.id);
+            }
+        });
+
+        return card;
+    }
 
     function showCategory(category) {
-        const results = category === "All work"
-            ? artworks
-            : artworks.filter(work => work.category === category);
-        
-        grid.replaceChildren(...results.map(artworkCard));
-        status.textContent = results.length + (results.length === 1 ? " artwork" : " artworks");
+        let results = artworks;
+
+        if (category === "Saved") {
+            results = artworks.filter(work => favorites.has(work.id));
+        } else if (category !== "All work") {
+            results = artworks.filter(work => work.category === category);
+        }
+
+        grid.replaceChildren(...results.map(work => artworkCard(work, category)));
+
+        status.textContent = category === "Saved" && results.length === 0
+            ? "No favorites yet. Use the heart on an artwork to save it."
+            : results.length + (results.length === 1 ? " artwork" : " artworks");
+
         for (const button of filters.querySelectorAll("button")) {
             button.setAttribute("aria-pressed", String(button.textContent === category));
         }
     }
 
-    for (const category of ["All work", ...new Set(artworks.map(work => work.category))]) {
+    const categories = [...new Set(artworks.map(work => work.category))];
+
+    for (const category of ["All work", ...categories, "Saved"]) {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = category;
         button.addEventListener("click", () => showCategory(category));
         filters.append(button);
     }
+
     showCategory("All work");
 }
 
