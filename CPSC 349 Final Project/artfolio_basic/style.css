@@ -56,13 +56,6 @@ nav a {
   text-underline-offset: 4px;
 }
 
-/* Featured artwork and detail page */
-.feature,
-.detail figure {
-  max-width: 320px;
-  margin: 16px 0;
-}
-
 /* Gallery and artwork cards */
 .grid {
   display: grid;
@@ -123,28 +116,6 @@ nav a {
   margin-top: 24px;
   padding-top: 12px;
   border-top: 1px solid gray;
-}
-
-/* Smaller screens */
-@media (max-width: 760px) {
-  .hero,
-  .detail {
-    grid-template-columns: 1fr;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .wrap {
-    width: calc(100% - 32px);
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Favorites */
