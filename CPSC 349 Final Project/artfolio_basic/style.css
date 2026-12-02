@@ -118,38 +118,6 @@ nav a {
   color: white;
 }
 
-/* Starter gallery and sample images */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 15px;
-}
-
-.item {
-  padding: 10px;
-  border: 1px solid gray;
-}
-
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 130px;
-  border: 1px dashed gray;
-  background: #eee;
-  color: #555;
-}
-
-.placeholder.large {
-  width: min(100%, 300px);
-  height: 220px;
-}
-
-.sample-art {
-  max-width: 300px;
-}
-
 /* Footer */
 .site-footer {
   margin-top: 24px;
