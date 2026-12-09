@@ -220,3 +220,11 @@ nav a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Forms and buttons */
+.stack { display: grid; gap: 12px; max-width: 420px; }
+.stack label { display: grid; gap: 4px; }
+.stack input, .stack select, .stack textarea { padding: 8px; font: inherit; border: 1px solid #77766d; border-radius: 4px; }
+.stack button, .detail-copy button, a.button { display: inline-block; justify-self: start; padding: 8px 14px; border: 1px solid #304a37; border-radius: 4px; background: #304a37; color: white; font: inherit; text-decoration: none; cursor: pointer; }
+.text-link, .site-header nav a { color: #304a37; }
+.site-header nav { flex-wrap: wrap; }

@@ -66,6 +66,8 @@ if (grid) {
 
         if (category === "Saved") {
             results = artworks.filter(work => favorites.has(work.id));
+        } else if (category ===  "My art") {
+            results = artworks.filter(work => work.owner === currentUser);
         } else if (category !== "All work") {
             results = artworks.filter(work => work.category === category);
         }
@@ -83,7 +85,7 @@ if (grid) {
 
     const categories = [...new Set(artworks.map(work => work.category))];
 
-    for (const category of ["All work", ...categories, "Saved"]) {
+    for (const category of ["All work", ...categories, "Saved", ...(currentUser ? ["My art"] : [])]) {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = category;
@@ -107,6 +109,22 @@ if (detail) {
         }
         document.title = work.title + " | Artfolio";
         detail.hidden = false;
+
+        if (currentUser && work.owner === currentUser) {
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Delete artwork";
+            remove.addEventListener("click", () => {
+                // A second click confirms
+                if (remove.textContent === "Delete artwork") {
+                    remove.textContent = "Click again to delete";
+                    return;
+                }
+                write("artfolio-works", read("artfolio-works", []).filter(w => w.id !== work.id));
+                location.href = "gallery.html";
+            });
+            detail.querySelector(".detail-copy").append(remove);
+        }
     } else {
         document.querySelector("#missing-artwork").hidden = false;
         document.title = "Artwork unavailable | Artfolio";

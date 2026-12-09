@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Artfolio, a portfolio of drawing, painting, and digital artwork.">
+  <title>Artfolio - Account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="works.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <header class ="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Artfolio<span>.</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="gallery.html">Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+<h1>Your account</h1>
+<p>Accounts are saved only in this browser. Don't reuse a real password.</p>
+<form id="account-form" class="stack">
+  <label>Username <input name="username" required pattern="[A-Za-z0-9_]{3,20}" title="3 to 20 letters, numbers, or underscores" autocomplete="username"></label>
+  <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+  <button value="login">Log in</button>
+  <button value="signup">Create account</button>
+  <p id="form-message" role="alert"></p>
+</form>
+</main>
+  <footer class="site-footer">
+    <div class="wrap bar"><a class="wordmark" href="index.html">Artfolio<span>.</span></a></div>
+  </footer>
+</body>
+</html>
