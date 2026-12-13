@@ -1,10 +1,15 @@
+// Gallery (filters and favorites) and the artwork details page.
+// Each section runs only if its container exists on the current page.
+
 const grid = document.querySelector("[data-gallery]");
 
+// Gallery page
 if (grid) {
     const filters = document.querySelector(".filters");
     const status = document.querySelector("#gallery-status");
     const template = document.querySelector("#card-template");
     const storageKey = "artfolio-favorites";
+    // A Set keeps each saved artwork id only once
     let favorites = new Set();
 
     try {
@@ -16,12 +21,14 @@ if (grid) {
         // Favorites still work during this visit if storage is unavailable.
     }
 
+    // Show a filled or outlined heart and report the state to screen readers
     function updateHeart(button, id) {
         const isSaved = favorites.has(id);
         button.textContent = isSaved ? "♥" : "♡";
         button.setAttribute("aria-pressed", String(isSaved));
     }
 
+    // Build one gallery card from the HTML template
     function artworkCard(work, category) {
         const card = template.content.cloneNode(true);
         const link = card.querySelector("a");
@@ -37,6 +44,7 @@ if (grid) {
         heart.setAttribute("aria-label", "Favorite " + work.title);
         updateHeart(heart, work.id);
 
+        // Toggle the favorite and save the change
         heart.addEventListener("click", () => {
             if (favorites.has(work.id)) {
                 favorites.delete(work.id);
@@ -61,6 +69,7 @@ if (grid) {
         return card;
     }
 
+    // Show the artwork matching a filter and update the count
     function showCategory(category) {
         let results = artworks;
 
@@ -83,6 +92,7 @@ if (grid) {
         }
     }
 
+    // Show the artwork matching a filter and update the count
     const categories = [...new Set(artworks.map(work => work.category))];
 
     for (const category of ["All work", ...categories, "Saved", ...(currentUser ? ["My art"] : [])]) {
@@ -96,6 +106,7 @@ if (grid) {
     showCategory("All work");
 }
 
+// Details page: the id in the URL chooses which artwork to show
 const detail = document.querySelector("[data-detail]");
 if (detail) {
     const id = new URLSearchParams(window.location.search).get("id");
@@ -110,6 +121,7 @@ if (detail) {
         document.title = work.title + " | Artfolio";
         detail.hidden = false;
 
+        // Only the owner sees the delete button
         if (currentUser && work.owner === currentUser) {
             const remove = document.createElement("button");
             remove.type = "button";

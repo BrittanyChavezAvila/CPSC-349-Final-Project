@@ -1,3 +1,7 @@
+// Artwork submission for add.html: compresses the image and
+// saves the new piece to localStorage.
+
+// Only signed-in users can add artwork
 if (!currentUser) location.replace("account.html");
 
 const form = document.querySelector("#art-form");
@@ -17,11 +21,14 @@ async function resize(file) {
     return canvas.toDataURL("image/jpeg", 0.8);
 }
 
+// Build the artwork record, save it, then show its details page
 form.addEventListener("submit", async event => {
     event.preventDefault();
     const data = new FormData(form);
+    // Get a form field without extra spaces
     const text = field => data.get(field).trim();
     const button = form.querySelector("button");
+    // Prevent double submissions while the image is processed
     button.disabled = true;
 
     try {

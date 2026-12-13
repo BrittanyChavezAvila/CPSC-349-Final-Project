@@ -1,3 +1,6 @@
+// Built-in sample artwork shown in the gallery.
+// Each object needs a unique id, which artwork.html uses to find the piece.
+
 const artworks = [
     {
         id: "still-life", title: "Still Life with Linen", category: "Drawing", medium: "Graphite on paper", year: "2026",
@@ -11,7 +14,7 @@ const artworks = [
     },
     {
         id: "in-good-shape", title: "In Good Shape", category: "Digital", medium: "Digital illustration", year: "2026",
-        image: "assets/in-good-shape.webp", alt: "A stylized illustration of a person in a yoga pose",
-        description: "A modern take on the classic yoga pose, rendered in a clean, minimalist style."
+        image: "assets/in-good-shape.webp", alt: "Coral circle and terracotta shapes against a cream and maroon checkerboard",
+        description: "A digital composition that layers bold, warm shapes over a checkerboard pattern."
     }
 ];
